@@ -14,6 +14,7 @@ struct Token{
 
     let surface:String
     let features:[String]
+    let posID:UInt16
     let partOfSpeech:PartOfSpeech
     let tokenDescription:any TokenIndexProviding
     let length:Int
@@ -33,6 +34,7 @@ struct Token{
         self.lengthIncludingWhiteSpace=Int(node.rlength)
         self.surface=surface
         self.features=features.map({String($0)})
+        self.posID=node.posid
         self.partOfSpeech = tokenDescription.partOfSpeech(posID: node.posid)
         self.tokenDescription=tokenDescription
     }
@@ -50,7 +52,7 @@ struct Token{
     }
     
     var pronunciation:String{
-        if self.features.count > self.tokenDescription.pronunciationIndex{
+        if self.features.count > self.tokenDescription.pronunciationIndex, self.features[self.tokenDescription.pronunciationIndex] != "*"{
             return self.features[self.tokenDescription.pronunciationIndex]
         }
         return self.reading
@@ -61,7 +63,7 @@ struct Token{
     }
     
     var dictionaryForm:String{
-        if self.features.count > self.tokenDescription.dictionaryFormIndex{
+        if self.features.count > self.tokenDescription.dictionaryFormIndex, self.features[self.tokenDescription.dictionaryFormIndex] != "*"{
             return self.features[self.tokenDescription.dictionaryFormIndex]
         }
         return self.original

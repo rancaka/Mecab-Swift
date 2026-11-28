@@ -7,13 +7,21 @@
 
 import Foundation
 
-/// Various Tokens ofr Part-of-Speech tagging.
+/// Various Tokens for Part-of-Speech tagging.
 public enum PartOfSpeech:CustomStringConvertible, Sendable{
     case verb
+    case auxiliaryVerb
     case particle
     case noun
+    case properNoun
+    case pronoun
+    case number
+    case classifier
     case adjective
     case adverb
+    case adnominal
+    case conjunction
+    case interjection
     case prefix
     case suffix
     case symbol
@@ -24,16 +32,32 @@ public enum PartOfSpeech:CustomStringConvertible, Sendable{
         switch self {
         case .verb:
             return "verb"
+        case .auxiliaryVerb:
+            return "auxiliaryVerb"
         case .unknown:
             return "unknown"
         case .particle:
             return "particle"
         case .noun:
             return "noun"
+        case .properNoun:
+            return "properNoun"
+        case .pronoun:
+            return "pronoun"
+        case .number:
+            return "number"
+        case .classifier:
+            return "classifier"
         case .adjective:
             return "adjective"
         case .adverb:
             return "adverb"
+        case .adnominal:
+            return "adnominal"
+        case .conjunction:
+            return "conjunction"
+        case .interjection:
+            return "interjection"
         case .prefix:
             return "prefix"
         case .symbol:

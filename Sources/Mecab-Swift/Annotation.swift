@@ -30,40 +30,39 @@ public struct Annotation:Equatable, FuriganaAnnotating{
     ///The range of the annotation in the original string excluding preceding whitespace, in UTF8 format.
     public let rangeExcludingWhitespace:Range<String.Index>
     
-    ///In case of verbs or adjectives, the dictionary form of the token.
+    ///In case of verbs or adjectives, the dictionary form of the token in its original dictionary orthography.
     public let dictionaryForm:String
+    
+    ///The dictionary-specific POS identifier reported by MeCab (`0` for the system tokenizer).
+    public let posID:UInt16
+    
+    ///The raw comma-separated feature fields reported by MeCab (empty for the system tokenizer).
+    public let features:[String]
     
     let transliteration:Tokenizer.Transliteration
     
     init(token:Token, range:Range<String.Index>, rangeExcludingWhitespace:Range<String.Index>, transliteration:Tokenizer.Transliteration) {
-        self.init(base: token.original, reading: token.reading, range: range, rangeExcludingWhitespace: rangeExcludingWhitespace, dictionaryForm: token.dictionaryForm, transliteration: transliteration, POS: token.partOfSpeech)
+        self.init(base: token.original, reading: token.reading, range: range, rangeExcludingWhitespace: rangeExcludingWhitespace, dictionaryForm: token.dictionaryForm, transliteration: transliteration, POS: token.partOfSpeech, posID: token.posID, features: token.features)
     }
     
-    init(base:String, reading:String, range:Range<String.Index>, rangeExcludingWhitespace:Range<String.Index>, dictionaryForm:String, transliteration:Tokenizer.Transliteration, POS:PartOfSpeech = .unknown){
+    init(base:String, reading:String, range:Range<String.Index>, rangeExcludingWhitespace:Range<String.Index>, dictionaryForm:String, transliteration:Tokenizer.Transliteration, POS:PartOfSpeech = .unknown, posID:UInt16 = 0, features:[String] = []){
         self.base=base
         self.range=range
         self.rangeExcludingWhitespace=rangeExcludingWhitespace
         self.partOfSpeech = POS
+        self.posID = posID
+        self.features = features
         self.transliteration = transliteration
+        self.dictionaryForm = dictionaryForm
         
-        if !base.containsKanjiCharacters{
+        switch transliteration {
+        case .katakana:
             self.reading=reading
-            self.dictionaryForm=dictionaryForm
+        case .hiragana:
+            self.reading=reading.hiraganaString
+        case .romaji:
+            self.reading=reading.romanizedString(method: .hepburn)
         }
-        else{
-            switch transliteration {
-            case .katakana:
-                self.reading=reading
-                self.dictionaryForm=dictionaryForm
-            case .hiragana:
-                self.reading=reading.hiraganaString
-                self.dictionaryForm=dictionaryForm.hiraganaString
-            case .romaji:
-                self.reading=reading.romanizedString(method: .hepburn)
-                self.dictionaryForm=dictionaryForm.romanizedString(method: .hepburn)
-            }
-        }
- 
     }
     
     /**

@@ -41,20 +41,38 @@ public struct IPADic: DictionaryProviding{
     
     public func partOfSpeech(posID: UInt16) -> PartOfSpeech {
         switch posID {
+        case 1...2:
+            return .interjection
         case 3...9:
             return .symbol
         case 10...12:
             return .adjective
         case 13...24:
             return .particle
+        case 25:
+            return .auxiliaryVerb
+        case 26:
+            return .conjunction
         case 27...30:
             return .prefix
         case 31...33:
             return .verb
         case 34...35:
             return .adverb
-        case 36...67:
+        case 41...47:
+            return .properNoun
+        case 48:
+            return .number
+        case 53:
+            return .classifier
+        case 50...52, 54...58:
+            return .suffix
+        case 59...60:
+            return .pronoun
+        case 36...40, 49, 61...67:
             return .noun
+        case 68:
+            return .adnominal
         default:
             return .unknown
         }
